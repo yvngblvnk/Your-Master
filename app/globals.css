@@ -1,0 +1,145 @@
+/* Dark = Neon Mint + Carbon Black.  Light = Cherry + Alabaster. */
+:root,:root[data-theme=dark]{--bg:#101516;--fg:#54E6D4;--accent:#54E6D4;--ink:#101516;--muted:#4b5d60;--line:rgba(84,230,212,.22);color-scheme:dark}
+:root[data-theme=light]{--bg:#F3F3E7;--fg:#890149;--accent:#890149;--ink:#F3F3E7;--muted:#c79bb2;--line:rgba(137,1,73,.25);color-scheme:light}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+#app{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+nav{display:flex;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);background:var(--bg)}
+nav button{flex:1;padding:14px 4px;font-weight:600;font-size:15px;opacity:.6}
+nav button[aria-current=page]{opacity:1;box-shadow:inset 0 3px 0 var(--accent)}
+
+/* Track screen: two halves */
+.halves{flex:1;display:flex;flex-direction:column;min-height:0}
+.half{flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:28px 26px;width:100%;min-height:0;min-width:0}
+.half.god{background:var(--accent);color:var(--ink)}
+.half.world{background:var(--bg);color:var(--fg)}
+.half h2{font-size:clamp(36px,min(15vw,12vh),96px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.half .clock{font-size:clamp(24px,min(8vw,6vh),44px);font-weight:600;margin-top:10px;font-variant-numeric:tabular-nums}
+.half .sub{font-size:15px;font-weight:500;margin-top:6px;opacity:.85}
+.half .total{font-size:15px;font-weight:600;margin-top:2px}
+.half.idle .clock{opacity:.35}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:8px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+
+/* Stats */
+.stats{padding:22px 22px 30px;max-width:640px;width:100%;margin:0 auto}
+.tabs{display:flex;gap:6px;margin-bottom:18px}
+.tabs button{flex:1;padding:10px 0;border:1.5px solid var(--line);border-radius:999px;font-weight:600;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.pager{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.pager button{font-size:28px;padding:0 14px;line-height:1}
+.pager button:disabled{opacity:.2;cursor:default}
+.pager span{font-weight:600;font-size:17px}
+.verdict{font-size:clamp(26px,7vw,36px);font-weight:700;line-height:1.15;letter-spacing:-.01em;margin-bottom:20px}
+.pair{display:flex;gap:12px;margin-bottom:14px}
+.pair div{flex:1;border-radius:14px;padding:14px 16px}
+.pair .g{background:var(--accent);color:var(--ink)}
+.pair .w{border:1.5px solid var(--muted)}
+.pair b{display:block;font-size:26px;font-weight:700}
+.pair small{font-size:13px;font-weight:500;opacity:.85}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--muted);margin-bottom:26px}
+.split i{background:var(--accent);display:block}
+.chart{display:flex;align-items:flex-end;gap:3px;height:160px;border-bottom:1px solid var(--line)}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.chart .col i{display:block}
+.chart .g{background:var(--accent)}.chart .w{background:var(--muted)}
+.labels{display:flex;gap:3px;margin-top:6px;font-size:11px;font-weight:500;opacity:.75}
+.labels span{flex:1;text-align:center;white-space:nowrap}
+.legend{display:flex;gap:18px;margin-top:16px;font-size:13px;font-weight:500}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.empty{opacity:.7;font-size:15px;margin-bottom:20px}
+
+/* Sign in */
+.auth{margin:auto;width:min(380px,100%);padding:28px}
+.auth h1{font-size:clamp(34px,10vw,44px);font-weight:800;line-height:1.05;margin-bottom:6px;letter-spacing:-.02em}
+.auth p{opacity:.8;margin-bottom:22px;font-size:15px}
+.auth input{width:100%;padding:14px;margin-bottom:10px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--fg);font:inherit;font-size:16px}
+.auth input::placeholder{color:var(--fg);opacity:.5}
+.auth .row{display:flex;gap:10px;margin-top:6px}
+.auth .row button{flex:1;padding:14px;border-radius:12px;font-weight:700;border:1.5px solid var(--accent)}
+.auth .row button.main{background:var(--accent);color:var(--ink)}
+.fab{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:13px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--bg);color:var(--fg);border:1.5px solid var(--accent);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;max-width:90vw;display:none;z-index:9}
+
+/* ---------- Responsive ---------- */
+/* Small phones */
+@media (max-width:360px){
+  .half{padding:22px 18px}
+  .stats{padding:18px 16px 26px}
+  .pair b{font-size:22px}
+  .tabs button{font-size:13px}
+}
+/* Landscape (phones on their side, tablets, laptops): the two halves sit side by side */
+@media (orientation:landscape) and (min-width:600px){
+  .halves{flex-direction:row}
+}
+/* Short landscape phones */
+@media (orientation:landscape) and (max-height:480px){
+  .half{padding:16px 22px}
+  nav button{padding:8px 4px}
+  .auth{padding:16px}
+}
+/* Tablets and up */
+@media (min-width:768px){
+  .half{padding:44px 40px}
+  .stats{max-width:760px;padding:36px 28px 44px}
+  .verdict{font-size:42px}
+  .pair b{font-size:32px}
+  .chart{height:240px}
+  .labels{font-size:12px}
+}
+/* Mouse users */
+@media (hover:hover){
+  .half:hover{filter:brightness(1.07)}
+  nav button:hover{opacity:1}
+  .tabs button:hover{border-color:var(--accent)}
+}
+
+/* ---------- Full-screen tracking, transitions, lock screen ---------- */
+.fab.left{right:auto;left:14px}
+.halves{position:relative}
+.half{position:relative;overflow:hidden;flex:1 1 0px;transition:flex .6s cubic-bezier(.22,.8,.2,1)}
+.half .big{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;transition:opacity .4s ease}
+.half h2{transition:font-size .6s cubic-bezier(.22,.8,.2,1)}
+.half .clock{transition:font-size .6s cubic-bezier(.22,.8,.2,1),opacity .4s}
+.half .fill{position:absolute;inset:0;width:100%;height:100%}
+
+/* The side being tracked grows to fill the screen... */
+.half.on h2{font-size:clamp(44px,min(21vw,16vh),140px)}
+.half.on .clock{font-size:clamp(48px,min(18vw,14vh),132px)}
+.half.on .big>*{animation:rise .7s cubic-bezier(.22,.8,.2,1) both}
+.half.on .big>:nth-child(2){animation-delay:.06s}
+.half.on .big>:nth-child(3){animation-delay:.12s}
+.half.on .big>:nth-child(4){animation-delay:.18s}
+.half.on .big>:nth-child(5){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.stop{margin-top:22px;align-self:flex-start;padding:14px 38px;border-radius:999px;border:2px solid currentColor;font-weight:700;font-size:16px;transition:background .2s,color .2s}
+
+/* ...and the other side folds into a slim "switch" strip */
+.half.off{flex:0 0 76px}
+.half.off .big{opacity:0;pointer-events:none}
+.half .strip{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;font-weight:700;font-size:16px;opacity:0;pointer-events:none;transition:opacity .3s}
+.half.off .strip{opacity:1;pointer-events:auto;transition-delay:.3s}
+.half .strip span:last-child{font-weight:500;opacity:.8}
+@media (orientation:landscape) and (min-width:600px){
+  .half .strip{writing-mode:vertical-rl;padding:24px 0}
+}
+
+/* Shown on the device that is not in control */
+.lock{position:absolute;inset:0;z-index:5;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:32px;animation:fade .4s both}
+.lock h2{font-size:clamp(30px,8vw,48px);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.lock p{font-size:16px;opacity:.85;max-width:34ch}
+.lock button{margin-top:8px;padding:14px 30px;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:700}
+@keyframes fade{from{opacity:0}}
+
+@media (hover:hover){
+  .half.on:hover,.half.off:hover{filter:none}
+  .stop:hover{opacity:.7}
+}
+@media (max-width:420px){nav button{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
